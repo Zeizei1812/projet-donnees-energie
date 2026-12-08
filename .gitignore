@@ -1,0 +1,15 @@
+# Données téléchargées par extract.sh (régénérables, trop lourdes pour git)
+data/
+logs/
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Système / éditeurs
+.DS_Store
+.vscode/
+.idea/
+.env
