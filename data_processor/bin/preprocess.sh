@@ -2,6 +2,7 @@
 # Nettoie les CSV bruts de data/raw/ et écrit des fichiers prêts à l'emploi
 # dans data/processed/. À lancer après extract.sh.
 set -e
+export LC_ALL=C    # format standard : point décimal, tri identique sur tous les ordis
 cd "$(dirname "$0")/../.."     # se placer à la racine du projet
 
 DOSSIER_BRUT="data/raw"
