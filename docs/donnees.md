@@ -1,16 +1,16 @@
 # Sources de données
 
-Toutes les données sont téléchargées par `extract.sh` dans `data/raw/`.
+Toutes les données sont téléchargées par `data_collector/bin/extract.sh` dans `data/raw/`.
 
 ## 1. éCO2mix national — données consolidées
 
 - **Fichier** : `data/raw/eco2mix_historique.csv`
 - **Jeu de données** : `eco2mix-national-cons-def` sur ODRÉ (Open Data Réseaux Énergies)
 - **Page** : https://odre.opendatasoft.com/explore/dataset/eco2mix-national-cons-def/
-- **Période** : depuis le 1er janvier 2022 (variable `DEBUT` dans `extract.sh`)
+- **Période** : depuis le 1er janvier 2015 (variable `DEBUT` dans `extract.sh`)
 - **Contenu** : consommation, production par filière (nucléaire, gaz, éolien,
   solaire, hydraulique…), échanges, émissions de CO₂, au pas de temps infra-horaire
-- **Fraîcheur** : retéléchargé s'il a plus de 30 jours
+- **Mise à jour** : retéléchargé s'il a plus de 30 jours
 
 ## 2. éCO2mix national — temps réel
 
@@ -19,7 +19,7 @@ Toutes les données sont téléchargées par `extract.sh` dans `data/raw/`.
 - **Page** : https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/
 - **Contenu** : mêmes indicateurs que ci-dessus, pour les mois récents, pas
   encore consolidés (valeurs susceptibles d'être corrigées)
-- **Fraîcheur** : retéléchargé à chaque lancement
+- **Mise à jour** : retéléchargé à chaque lancement
 
 ## 3. Intensité carbone de l'électricité par pays
 
@@ -27,11 +27,120 @@ Toutes les données sont téléchargées par `extract.sh` dans `data/raw/`.
 - **Source** : Our World in Data —
   https://ourworldindata.org/grapher/carbon-intensity-electricity
 - **Contenu** : gCO₂ émis par kWh d'électricité produit, par pays et par année
-- **Fraîcheur** : retéléchargé s'il a plus de 30 jours
+- **Mise à jour** : retéléchargé s'il a plus de 30 jours
+
+## 4. Sources de production d'électricité par pays
+
+- **Fichier** : `data/raw/sources_pays.csv`
+- **Source** : Our World in Data —
+  https://ourworldindata.org/grapher/share-elec-by-source
+- **Contenu** : part de chaque source (nucléaire, gaz, éolien…) dans l'électricité
+  produite, par pays et par année
+- **Mise à jour** : retéléchargé s'il a plus de 30 jours
+
+## Dictionnaire des variables
+
+Ce dictionnaire décrit les fichiers nettoyés de `data/processed/`, créés par
+`data_processor/bin/preprocess.sh`. Ce sont eux que l'application utilisera.
+
+Les puissances sont en **mégawatts (MW)** : elles indiquent ce qui est consommé ou
+produit à un instant donné, et non une quantité d'énergie cumulée (en MWh).
+
+### `eco2mix_propre.csv` : la France, au fil de la journée
+
+Une ligne correspond à un instant de mesure : toutes les 30 minutes dans
+l'historique, toutes les 15 minutes dans les données en temps réel.
+
+| Variable | Signification | Unité |
+|---|---|---|
+| `date` | Jour de la mesure | AAAA-MM-JJ |
+| `heure` | Heure de la mesure, en heure française | HH:MM |
+| `consommation` | Électricité consommée en France (hors Corse) | MW |
+| `nucleaire` | Production des centrales nucléaires | MW |
+| `eolien` | Production des éoliennes, sur terre et en mer | MW |
+| `solaire` | Production des panneaux solaires (nulle la nuit) | MW |
+| `hydraulique` | Production des barrages et des cours d'eau | MW |
+| `gaz` | Production des centrales à gaz | MW |
+| `charbon` | Production des centrales à charbon | MW |
+| `fioul` | Production des centrales au fioul | MW |
+| `bioenergies` | Production à partir de biomasse, de biogaz et de déchets | MW |
+| `taux_co2` | Estimation du CO₂ émis pour produire un kWh d'électricité en France | g CO₂/kWh |
+
+### `eco2mix_par_jour.csv` : la France, résumée par jour
+
+Une ligne correspond à un jour. Chaque valeur est la moyenne des mesures du jour,
+ce qui permet de suivre l'évolution sur plusieurs années.
+
+| Variable | Signification | Unité |
+|---|---|---|
+| `date` | Jour concerné | AAAA-MM-JJ |
+| `consommation_moyenne` | Consommation moyenne du jour | MW |
+| `nucleaire_moyen` | Production nucléaire moyenne du jour | MW |
+| `renouvelable_moyen` | Moyenne du jour de la somme éolien + solaire + hydraulique + bioénergies | MW |
+| `taux_co2_moyen` | Moyenne du jour de `taux_co2` | g CO₂/kWh |
+
+La part du renouvelable (en %) n'est pas dans ce fichier. Elle se calcule à partir de
+`eco2mix_propre.csv` : production renouvelable divisée par la production totale, c'est-à-dire
+la somme de toutes les colonnes de `nucleaire` à `bioenergies`.
+
+Le dernier jour du fichier est souvent incomplet, car il s'arrête à l'heure du
+téléchargement. Sa moyenne n'est donc pas comparable à celle d'un jour entier.
+
+### `co2_pays_propre.csv` : comparaison entre pays
+
+Une ligne correspond à un pays et une année, depuis 2015. Toutes les années ne
+sont pas disponibles pour tous les pays.
+
+| Variable | Signification | Unité |
+|---|---|---|
+| `pays` | Nom du pays ou du territoire, en anglais | texte |
+| `code` | Code ISO à 3 lettres (`FRA` pour la France) | texte |
+| `annee` | Année de la mesure | AAAA |
+| `taux_co2` | Gaz à effet de serre émis en moyenne pour produire un kWh d'électricité, sur tout le cycle de vie | g équivalent CO₂/kWh |
+
+Les regroupements comme « World » ou « Europe » sont retirés pour ne comparer que
+des pays, avec deux codes particuliers :
+
+- `OWID_KOS` : le Kosovo, un pays qui n'a pas de code ISO officiel ;
+- `OWID_EU27` : la moyenne de l'Union européenne. Ce n'est pas un pays, elle sert de
+  repère dans les graphiques et ne doit pas entrer dans un classement.
+
+### `sources_pays_propre.csv` : d'où vient l'électricité de chaque pays
+
+Une ligne correspond à un pays et une année, depuis 2015. Les valeurs sont des
+pourcentages de l'électricité produite : leur somme fait 100 % pour chaque ligne.
+
+| Variable | Signification | Unité |
+|---|---|---|
+| `pays` | Nom du pays ou du territoire, en anglais | texte |
+| `code` | Code ISO à 3 lettres, le même que dans `co2_pays_propre.csv` | texte |
+| `annee` | Année de la mesure | AAAA |
+| `nucleaire` | Part du nucléaire | % |
+| `hydraulique` | Part des barrages et des cours d'eau | % |
+| `eolien` | Part des éoliennes | % |
+| `solaire` | Part des panneaux solaires | % |
+| `bioenergies` | Part de la biomasse, du biogaz et des déchets | % |
+| `autres_renouvelables` | Part des autres sources renouvelables (géothermie, marées…) | % |
+| `gaz` | Part du gaz | % |
+| `fioul` | Part du fioul | % |
+| `charbon` | Part du charbon | % |
+
+Une case vide signifie que la source ne donne pas de valeur. Cela concerne quelques
+pays seulement, aucun dans l'Union européenne ni au Royaume-Uni.
 
 ## Points d'attention
 
+- **Ne pas comparer les deux `taux_co2` entre eux.** Pour la France en 2024, on
+  obtient environ 19 g/kWh avec RTE et 40 g/kWh avec Our World in Data. Le second
+  compte tout le cycle de vie (construction des centrales, transport du
+  combustible…) et tous les gaz à effet de serre. Le taux RTE sert donc à suivre la
+  France dans le temps, et celui d'Our World in Data à comparer les pays.
+- **Moyennes sur une longue période : partir des moyennes par jour.** Les données en
+  temps réel ont deux fois plus de mesures par jour que l'historique. Une moyenne directe
+  donnerait donc trop de poids aux derniers mois.
+- **Valeurs négatives** : `solaire` et `charbon` sont parfois légèrement négatifs. Une
+  centrale à l'arrêt consomme un peu d'électricité. Ces valeurs sont gardées telles quelles.
 - Les CSV d'ODRÉ utilisent le **point-virgule** (`;`) comme séparateur.
-- Historique et temps réel peuvent se **chevaucher** : en cas de doublon,
-  privilégier la donnée consolidée.
+- Historique et temps réel peuvent se **chevaucher** : si une même date et une même
+  heure apparaissent deux fois, `preprocess.sh` garde la donnée consolidée.
 - Citer les sources dans le rendu final (RTE / ODRÉ, Our World in Data).

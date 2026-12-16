@@ -1,51 +1,98 @@
 # Projet données énergie
 
-Projet d'ingénierie du code (M2, Sorbonne) — Zeinabou Hainikoye & Lyna Roumane.
+Projet d'ingénierie du code (M2, Sorbonne).
+Auteurs : 
+- AMADOU HAINIKOYE Zeinabou 
+- ROUMANE Lyna
 
-Le sujet précis (quelles statistiques produire) reste à définir. Les sources de
-données sont déjà choisies et se récupèrent avec un seul script.
+Ce projet répond à une question : **l'électricité française est-elle de plus en plus
+propre, à quels moments l'est-elle le plus, et comment se situe-t-elle face aux autres
+pays ?** Les données publiques sont récupérées et nettoyées chaque jour, puis affichées
+dans un tableau de bord interactif (en cours de création).
 
 ## Démarrage rapide
 
 ```bash
 git clone https://github.com/Zeizei1812/projet-donnees-energie.git
 cd projet-donnees-energie
-./extract.sh
+./bin/pipeline.sh
 ```
 
 Prérequis : `bash` et `curl` (présents par défaut sur macOS et Linux).
 
-Le script crée `data/raw/` et y dépose trois fichiers CSV. Il ne retélécharge
-pas un fichier « stable » de moins de 30 jours, sauf le temps réel, mis à jour
-à chaque lancement. Chaque exécution est notée dans `logs/extract.log`.
+`pipeline.sh` lance deux étapes, et s'arrête si la première échoue :
+
+1. `extract.sh` télécharge quatre fichiers CSV dans `data/raw/`. Le temps réel est
+   retéléchargé à chaque fois, les trois autres seulement s'ils ont plus de 30 jours.
+2. `preprocess.sh` les nettoie et écrit le résultat dans `data/processed/`.
+
+Chaque exécution est notée dans `logs/pipeline.log`.
+
+## Bibliothèques Python
+
+Les bibliothèques (pandas, plotly, streamlit) sont gérées avec
+[uv](https://docs.astral.sh/uv/). Pour les installer :
+
+```bash
+uv sync
+```
+
+Nous avons choisi uv plutôt que `pip` et `requirements.txt` car `uv.lock` enregistre la
+version exacte de chaque bibliothèque, dépendances comprises. L'application s'installe
+donc de la même façon sur nos deux ordinateurs et dans Docker.
+
+## Automatisation quotidienne
+
+Ouvrir la liste des tâches avec `crontab -e` et y ajouter cette ligne, en adaptant
+le chemin, pour un lancement tous les jours à 11h00 :
+
+```
+0 11 * * * "/chemin/vers/projet-donnees-energie/bin/pipeline.sh"
+```
+
+Sur macOS, si le projet est dans `Bureau` ou `Documents`, il faut aussi autoriser cron :
+Réglages Système > Confidentialité et sécurité > Accès complet au disque, puis ajouter
+`/usr/sbin/cron`. Sinon, cron affiche « Operation not permitted ».
 
 ## Données
 
 | Fichier | Contenu | Source | Mise à jour |
 |---|---|---|---|
-| `data/raw/eco2mix_historique.csv` | Consommation et production d'électricité en France, données consolidées depuis 2022 | RTE éCO2mix via ODRÉ | ~ mensuelle |
+| `data/raw/eco2mix_historique.csv` | Consommation et production d'électricité en France, données consolidées depuis 2015 | RTE éCO2mix via ODRÉ | ~ mensuelle |
 | `data/raw/eco2mix_temps_reel.csv` | Mêmes indicateurs, derniers mois, non consolidés | RTE éCO2mix via ODRÉ | quotidienne |
 | `data/raw/co2_pays.csv` | Intensité carbone de l'électricité par pays (gCO₂/kWh) | Our World in Data | 1 à 2 fois par an |
+| `data/raw/sources_pays.csv` | Part de chaque source dans l'électricité produite, par pays (%) | Our World in Data | 1 à 2 fois par an |
 
 Détails dans [docs/donnees.md](docs/donnees.md).
 
 > `data/` et `logs/` ne sont pas versionnés : chacun régénère les données avec
-> `./extract.sh`.
+> `./bin/pipeline.sh`.
 
 ## Organisation du dépôt
 
 ```
 .
-├── extract.sh        # téléchargement des données
+├── bin/
+│   └── pipeline.sh       # lance les deux étapes ci-dessous (à programmer avec cron)
+├── data_collector/
+│   └── bin/extract.sh    # 1. téléchargement des données
+├── data_processor/
+│   └── bin/preprocess.sh # 2. nettoyage des données
 ├── docs/
-│   ├── donnees.md    # description des sources
+│   ├── conception.md # persona, besoins, risques
+│   ├── donnees.md    # sources et dictionnaire des variables
 │   └── travail.md    # règles de travail à deux (branches, commits)
-├── data/raw/         # créé par extract.sh (ignoré par git)
-└── logs/             # créé par extract.sh (ignoré par git)
+├── pyproject.toml    # bibliothèques Python de l'application
+├── uv.lock           # versions exactes de toutes les bibliothèques
+├── data/raw/         # données brutes (ignoré par git)
+├── data/processed/   # données nettoyées (ignoré par git)
+└── logs/             # journaux d'exécution (ignoré par git)
 ```
 
 ## Prochaines étapes
 
-- [ ] Explorer les fichiers et lister les colonnes utiles
-- [ ] Choisir les questions / statistiques du projet
-- [ ] Choisir les outils d'analyse (Python, notebooks, tableau de bord…)
+- [x] Explorer les fichiers et lister les colonnes utiles
+- [x] Choisir la question et les statistiques (voir [docs/conception.md](docs/conception.md))
+- [x] Choisir les outils : Python (pandas, plotly) et Streamlit
+- [ ] Créer le tableau de bord dans `webapp/`
+- [ ] Déployer avec Docker (`Dockerfile`, `install.sh`, `bin/launch.sh`)

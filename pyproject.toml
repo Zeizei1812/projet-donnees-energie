@@ -1,0 +1,11 @@
+[project]
+name = "projet-donnees-energie"
+version = "0.1.0"
+description = "Tableau de bord interactif sur l'électricité en France et ses émissions de CO2"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "streamlit>=1.68.0",
+]
