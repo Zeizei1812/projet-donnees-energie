@@ -1,0 +1,123 @@
+/* Style de l'appli « Électricité propre »
+   Chargé par webapp/app.py. Les couleurs de base (fond, texte, vert)
+   sont aussi dans .streamlit/config.toml. */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap");
+
+/* ---------- Couleurs de la charte ---------- */
+:root {
+  --fond: #FAF8F3;          /* crème */
+  --fond-carte: #F1EDE4;    /* crème plus foncé : encadrés */
+  --blanc: #FFFFFF;
+  --texte: #1F2933;         /* gris très foncé */
+  --texte-doux: #5F6B76;    /* légendes, sources */
+  --trait: #E4DED2;         /* bordures fines */
+  --vert: #0F6E56;          /* propre, renouvelables */
+  --vert-clair: #7FB8A4;    /* nucléaire */
+  --brique: #C2410C;        /* fossiles, émetteur */
+}
+
+/* ---------- Polices ---------- */
+html, body, [class*="css"], .stMarkdown, p, li, label, input, select, button {
+  font-family: "Inter", sans-serif;
+  color: var(--texte);
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", serif !important;
+  font-weight: 400 !important;
+  color: var(--texte);
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 2.9rem !important; line-height: 1.1 !important; }
+h2 { font-size: 1.8rem !important; line-height: 1.2 !important; }
+
+/* ---------- Mise en page ---------- */
+.block-container {
+  max-width: 1180px;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+/* Cacher le menu et le pied de page de Streamlit */
+header[data-testid="stHeader"] { background: transparent; }
+footer { visibility: hidden; }
+#MainMenu { visibility: hidden; }
+
+/* ---------- Petits éléments réutilisables ---------- */
+
+/* Sur-titre en petites capitales : <p class="surtitre">L'Europe · 2024</p> */
+.surtitre {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin: 0 0 0.4rem;
+}
+
+/* Phrase d'introduction sous le titre */
+.chapeau {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #4A5560;
+  max-width: 640px;
+}
+
+/* Source sous un graphique */
+.source {
+  font-size: 0.75rem;
+  color: #6B7580;
+  margin-top: 0.4rem;
+}
+
+/* Panneau blanc à droite de la carte */
+.panneau {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+/* Grand chiffre (ex. 40 g CO₂/kWh) */
+.grand-chiffre {
+  font-family: "Fraunces", serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  margin: 0;
+}
+.grand-chiffre span {
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+  margin-left: 0.5rem;
+}
+
+/* Petites cases « Bas carbone » / « Renouvelable » */
+.case {
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  background: var(--fond-carte);
+}
+.case.verte { background: #E6F1EC; color: #0B3D30; }
+.case p { margin: 0; font-size: 0.8rem; }
+.case strong { font-size: 1.5rem; font-weight: 500; }
+
+/* Une ligne de source : icône, nom, barre, pourcentage */
+.ligne-source {
+  display: grid;
+  grid-template-columns: 26px 110px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  margin: 0.45rem 0;
+}
+.barre { height: 10px; background: #ECE6DA; border-radius: 5px; }
+.barre div { height: 10px; border-radius: 5px; }
+.ligne-source .valeur { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Encadré de la carte */
+[data-testid="stPlotlyChart"] {
+  background: var(--fond-carte);
+  border-radius: 16px;
+  padding: 0.5rem;
+}
