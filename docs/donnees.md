@@ -132,18 +132,20 @@ pays seulement, aucun dans l'Union européenne ni au Royaume-Uni.
 
 ### Fichiers de `data/stats/` : les 8 statistiques de l'application
 
-Les taux de CO₂ sont en g/kWh. Les statistiques s'arrêtent au dernier jour complet.
+Le nom du fichier indique la zone : `france` pour la France seule (données RTE), `pays`
+pour la comparaison entre pays (Our World in Data). Les taux de CO₂ sont en g/kWh. Les
+statistiques sur la France s'arrêtent au dernier jour complet.
 
 | Fichier | Une ligne correspond à | Colonnes |
 |---|---|---|
-| `1_chiffres_cles.csv` | le dernier jour complet | `date`, `consommation` (MW), `part_renouvelable` (%), `taux_co2` |
-| `2_evolution_co2.csv` | un jour | `date`, `taux_co2` |
-| `3_production_par_source.csv` | un jour | `date`, puis la production moyenne de chaque source (MW) |
-| `4_co2_par_heure_et_jour.csv` | une année, un jour de la semaine et une heure | `annee`, `jour` (1 = lundi), `nom_jour`, `heure` (0 à 23), `taux_co2` |
-| `5_co2_par_mois.csv` | un mois | `annee`, `mois` (1 à 12), `nom_mois`, `taux_co2` |
-| `6_classement_pays.csv` | une année et un pays, du plus propre au plus polluant | `annee`, `code`, `pays`, `taux_co2`, `moyenne_ue`, `affiche_par_defaut` (oui pour les 7 pays du départ) |
-| `7_evolution_pays.csv` | une année choisie, une année et un pays | `annee_choisie`, `annee`, `role` (France, Meilleur, Moins bon ou Moyenne), `pays`, `taux_co2` |
-| `8_sources_pays.csv` | une année et un pays | `annee`, `role`, `pays`, puis la part de chaque source (%) |
+| `1_france_chiffres_cles.csv` | le dernier jour complet | `date`, `consommation` (MW), `part_renouvelable` (%), `taux_co2` |
+| `2_france_evolution_co2.csv` | un jour | `date`, `taux_co2` |
+| `3_france_production_par_source.csv` | un jour | `date`, puis la production moyenne de chaque source (MW) |
+| `4_france_co2_par_heure_et_jour.csv` | une année, un jour de la semaine et une heure | `annee`, `jour` (1 = lundi), `nom_jour`, `heure` (0 à 23), `taux_co2` |
+| `5_france_co2_par_mois.csv` | un mois | `annee`, `mois` (1 à 12), `nom_mois`, `taux_co2` |
+| `6_pays_classement.csv` | une année et un pays, du plus propre au plus polluant | `annee`, `code`, `pays`, `taux_co2`, `moyenne_ue`, `affiche_par_defaut` (oui pour les 7 pays du départ) |
+| `7_pays_evolution_co2.csv` | une année choisie, une année et un pays | `annee_choisie`, `annee`, `role` (France, Meilleur, Moins bon ou Moyenne), `pays`, `taux_co2` |
+| `8_pays_sources.csv` | une année et un pays | `annee`, `role`, `pays`, puis la part de chaque source (%) |
 
 Pour le fichier 7, on garde les lignes où `annee_choisie` est l'année du filtre. Elles
 donnent les 4 courbes complètes, avec le meilleur et le moins bon pays de cette année-là.

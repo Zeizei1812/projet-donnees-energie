@@ -51,12 +51,12 @@ awk -F',' -v jour="$DERNIER_JOUR" '
         printf "%s,%.0f,%.1f,%.1f\n", jour, consommation / nb_mesures,
                100 * renouvelable / production, taux_co2 / nb_mesures
     }
-' "$MESURES" > "$DOSSIER_STATS/1_chiffres_cles.csv"
+' "$MESURES" > "$DOSSIER_STATS/1_france_chiffres_cles.csv"
 
 echo "2. Évolution du taux de CO2, jour par jour..."
 awk -F',' -v OFS=',' -v dernier_jour="$DERNIER_JOUR" '
     NR > 1 && $1 <= dernier_jour { print $1, $5 }
-' "$PAR_JOUR" | trier_avec_entete "date,taux_co2" > "$DOSSIER_STATS/2_evolution_co2.csv"
+' "$PAR_JOUR" | trier_avec_entete "date,taux_co2" > "$DOSSIER_STATS/2_france_evolution_co2.csv"
 
 echo "3. Production moyenne de chaque source, jour par jour..."
 awk -F',' -v dernier_jour="$DERNIER_JOUR" '
@@ -73,7 +73,7 @@ awk -F',' -v dernier_jour="$DERNIER_JOUR" '
         }
     }
 ' "$MESURES" | trier_avec_entete "date,nucleaire,eolien,solaire,hydraulique,gaz,charbon,fioul,bioenergies" \
-    > "$DOSSIER_STATS/3_production_par_source.csv"
+    > "$DOSSIER_STATS/3_france_production_par_source.csv"
 
 echo "4. Taux de CO2 selon l'heure et le jour de la semaine, pour chaque année..."
 awk -F',' -v dernier_jour="$DERNIER_JOUR" '
@@ -108,7 +108,7 @@ awk -F',' -v dernier_jour="$DERNIER_JOUR" '
         }
     }
 ' "$MESURES" | trier_avec_entete "annee,jour,nom_jour,heure,taux_co2" -t',' -k1,1n -k2,2n -k4,4n \
-    > "$DOSSIER_STATS/4_co2_par_heure_et_jour.csv"
+    > "$DOSSIER_STATS/4_france_co2_par_heure_et_jour.csv"
 
 echo "5. Taux de CO2 selon le mois et l'année..."
 awk -F',' -v dernier_jour="$DERNIER_JOUR" '
@@ -125,7 +125,7 @@ awk -F',' -v dernier_jour="$DERNIER_JOUR" '
         }
     }
 ' "$PAR_JOUR" | trier_avec_entete "annee,mois,nom_mois,taux_co2" -t',' -k1,1n -k2,2n \
-    > "$DOSSIER_STATS/5_co2_par_mois.csv"
+    > "$DOSSIER_STATS/5_france_co2_par_mois.csv"
 
 
 # ---------- Page 2 : la France face aux autres pays ----------
@@ -149,7 +149,7 @@ awk -F',' -v OFS=',' '
     }
 ' "$LISTE_PAYS" "$SOURCES_PAYS" "$CO2_PAYS" \
     | trier_avec_entete "annee,code,pays,taux_co2,moyenne_ue,affiche_par_defaut" -t',' -k1,1n -k4,4n \
-    > "$DOSSIER_STATS/6_classement_pays.csv"
+    > "$DOSSIER_STATS/6_pays_classement.csv"
 
 # Pour chaque année : la France, le meilleur et le moins bon pays de l'Union.
 # Le classement est trié du plus propre au plus polluant : le meilleur est donc le
@@ -169,7 +169,7 @@ awk -F',' -v OFS=',' '
             if (moins_bon[annee] != "FRA") print annee, "3_Moins bon", moins_bon[annee], nom[moins_bon[annee]]
         }
     }
-' "$LISTE_PAYS" "$DOSSIER_STATS/6_classement_pays.csv" | sort > "$PAYS_COMPARES"
+' "$LISTE_PAYS" "$DOSSIER_STATS/6_pays_classement.csv" | sort > "$PAYS_COMPARES"
 
 echo "7. Évolution de la France, du meilleur, du moins bon et de la moyenne de l'Union..."
 # annee_choisie = l'année du filtre, qui décide quels pays sont comparés.
@@ -185,9 +185,9 @@ awk -F',' -v OFS=',' '
     !deja_vu[$1]++ {
         for (annee in moyenne_ue) print $1, annee, "4_Moyenne", "Moyenne UE", moyenne_ue[annee]
     }
-' "$DOSSIER_STATS/6_classement_pays.csv" "$PAYS_COMPARES" | sort -t',' -k1,1n -k3,3 -k2,2n \
+' "$DOSSIER_STATS/6_pays_classement.csv" "$PAYS_COMPARES" | sort -t',' -k1,1n -k3,3 -k2,2n \
     | sed 's/,[1-4]_/,/' | (echo "annee_choisie,annee,role,pays,taux_co2"; cat) \
-    > "$DOSSIER_STATS/7_evolution_pays.csv"
+    > "$DOSSIER_STATS/7_pays_evolution_co2.csv"
 
 echo "8. Sources de production de ces trois pays..."
 awk -F',' -v OFS=',' '
@@ -200,7 +200,7 @@ awk -F',' -v OFS=',' '
     { print $1, $2, $4 parts[$1, $3] }
 ' "$SOURCES_PAYS" "$PAYS_COMPARES" | sort | sed 's/,[1-4]_/,/' \
     | (echo "annee,role,pays,nucleaire,hydraulique,eolien,solaire,bioenergies,autres_renouvelables,gaz,fioul,charbon"; cat) \
-    > "$DOSSIER_STATS/8_sources_pays.csv"
+    > "$DOSSIER_STATS/8_pays_sources.csv"
 rm "$PAYS_COMPARES"
 
 echo "$(date '+%F %T') : statistiques calculées" >> logs/statistiques.log

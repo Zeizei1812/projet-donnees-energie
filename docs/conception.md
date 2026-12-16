@@ -56,11 +56,11 @@ statistiques 2, 3 et 5, et l'année pour la statistique 4.
 
 | N° | Statistique | Graphique | Fichier utilisé |
 |---|---|---|---|
-| 1 | Consommation, part du renouvelable et taux de CO₂ du dernier jour complet | 3 grands chiffres | `1_chiffres_cles.csv` |
-| 2 | Évolution du taux de CO₂ | Courbe animée | `2_evolution_co2.csv` ou `5_co2_par_mois.csv` |
-| 3 | Production par source | Aires empilées | `3_production_par_source.csv` |
-| 4 | Taux de CO₂ selon l'heure et le jour de la semaine | Heatmap | `4_co2_par_heure_et_jour.csv` |
-| 5 | Taux de CO₂ selon le mois et l'année | Heatmap | `5_co2_par_mois.csv` |
+| 1 | Consommation, part du renouvelable et taux de CO₂ du dernier jour complet | 3 grands chiffres | `1_france_chiffres_cles.csv` |
+| 2 | Évolution du taux de CO₂ | Courbe animée | `2_france_evolution_co2.csv` ou `5_france_co2_par_mois.csv` |
+| 3 | Production par source | Aires empilées | `3_france_production_par_source.csv` |
+| 4 | Taux de CO₂ selon l'heure et le jour de la semaine | Heatmap | `4_france_co2_par_heure_et_jour.csv` |
+| 5 | Taux de CO₂ selon le mois et l'année | Heatmap | `5_france_co2_par_mois.csv` |
 
 ### Page 2 : la France face aux autres pays
 
@@ -69,9 +69,9 @@ pays pour la statistique 6.
 
 | N° | Statistique | Graphique | Fichier utilisé |
 |---|---|---|---|
-| 6 | Classement de 7 pays et moyenne de l'Union européenne | Barres horizontales | `6_classement_pays.csv` |
-| 7 | Évolution du taux de CO₂ : France, meilleur et moins bon pays de l'Union européenne, moyenne de l'Union | 4 courbes | `7_evolution_pays.csv` |
-| 8 | Sources de production de ces 3 pays | 3 barres empilées | `8_sources_pays.csv` |
+| 6 | Classement de 7 pays et moyenne de l'Union européenne | Barres horizontales | `6_pays_classement.csv` |
+| 7 | Évolution du taux de CO₂ : France, meilleur et moins bon pays de l'Union européenne, moyenne de l'Union | 4 courbes | `7_pays_evolution_co2.csv` |
+| 8 | Sources de production de ces 3 pays | 3 barres empilées | `8_pays_sources.csv` |
 
 Les 7 pays affichés au départ sont la Suède, la France, l'Espagne, le Royaume-Uni,
 l'Italie, l'Allemagne et la Pologne.
