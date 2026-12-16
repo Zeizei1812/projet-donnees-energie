@@ -4,8 +4,8 @@ set -e                         # arrêter le script à la première erreur
 cd "$(dirname "$0")/../.."     # se placer à la racine du projet
 
 BASE="https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets"
-DEBUT="2015-01-01"       # si on change cette date, supprimer data/raw/eco2mix_historique.csv
-MAX_JOURS=30             # âge maximum avant de retélécharger un fichier stable
+DEBUT="2015-01-01"       # première date demandée à RTE
+MAX_JOURS=30             # âge maximum des données pays avant de les retélécharger
 
 mkdir -p data/raw logs
 
@@ -26,18 +26,13 @@ function telecharger {
     mv "$fichier_final.tmp" "$fichier_final"
 }
 
-# 1. Historique : nouveaux mois consolidés environ une fois par mois.
+# 1. Historique : toujours téléchargé, car RTE y ajoute ou y corrige régulièrement des mois.
 #    Une ligne sur deux n'a pas de consommation (mesure toutes les 30 minutes) :
 #    on ne demande que les lignes remplies, le fichier est ainsi plus léger.
-FICHIER="data/raw/eco2mix_historique.csv"
-if est_a_jour "$FICHIER"; then
-    echo "[à jour] $FICHIER"
-else
-    echo "Téléchargement de l'historique (données vérifiées)..."
-    telecharger "$FICHIER" --compressed --get \
-      "$BASE/eco2mix-national-cons-def/exports/csv" \
-      --data-urlencode "where=date_heure >= '$DEBUT' and consommation is not null"
-fi
+echo "Téléchargement de l'historique (données vérifiées)..."
+telecharger data/raw/eco2mix_historique.csv --compressed --get \
+  "$BASE/eco2mix-national-cons-def/exports/csv" \
+  --data-urlencode "where=date_heure >= '$DEBUT' and consommation is not null"
 
 # 2. Temps réel : change tous les jours, donc toujours téléchargé
 echo "Téléchargement des derniers mois (temps réel)..."
