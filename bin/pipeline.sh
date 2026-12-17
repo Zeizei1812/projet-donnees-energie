@@ -1,5 +1,5 @@
 #!/bin/bash
-# Lance toute la chaîne : extraction des données, puis nettoyage.
+# Lance toute la chaîne : extraction des données, nettoyage, puis statistiques.
 # Si une étape échoue, la suivante n'est pas lancée.
 #
 # Automatisation : pour un lancement tous les jours à 11h00, ouvrir la liste
@@ -31,5 +31,6 @@ function lancer_etape {
 
 lancer_etape "extraction des données" data_collector/bin/extract.sh
 lancer_etape "nettoyage des données" data_processor/bin/preprocess.sh
+lancer_etape "calcul des statistiques" data_statistics/bin/statistiques.sh
 
 ecrire_journal "chaîne terminée"

@@ -44,20 +44,23 @@ La première version utilisable (MVP) regroupe les user stories indispensables.
 
 ## Contenu de l'application
 
+Les calculs sont faits en bash par `data_statistics/bin/statistiques.sh`, qui écrit un
+fichier par statistique dans `data/stats/`. L'application les lit et les affiche.
+
 Sous chaque graphique, une note de lecture explique en une phrase comment le lire.
 
 ### Page 1 : la France en détail
 
 Période : de 2015 à aujourd'hui. L'utilisateur choisit la période pour les
-statistiques 2 à 5.
+statistiques 2, 3 et 5, et l'année pour la statistique 4.
 
 | N° | Statistique | Graphique | Fichier utilisé |
 |---|---|---|---|
-| 1 | Consommation, part du renouvelable et taux de CO₂ du dernier jour complet | 3 grands chiffres | `eco2mix_propre.csv` |
-| 2 | Évolution du taux de CO₂ | Courbe | `eco2mix_par_jour.csv` |
-| 3 | Production par source | Aires empilées | `eco2mix_propre.csv` |
-| 4 | Taux de CO₂ selon l'heure et le jour de la semaine | Heatmap | `eco2mix_propre.csv` |
-| 5 | Taux de CO₂ selon le mois et l'année | Heatmap | `eco2mix_par_jour.csv` |
+| 1 | Consommation, part du renouvelable et taux de CO₂ du dernier jour complet | 3 grands chiffres | `1_france_chiffres_cles.csv` |
+| 2 | Évolution du taux de CO₂ | Courbe animée | `2_france_evolution_co2.csv` ou `5_france_co2_par_mois.csv` |
+| 3 | Production par source | Aires empilées | `3_france_production_par_source.csv` |
+| 4 | Taux de CO₂ selon l'heure et le jour de la semaine | Heatmap | `4_france_co2_par_heure_et_jour.csv` |
+| 5 | Taux de CO₂ selon le mois et l'année | Heatmap | `5_france_co2_par_mois.csv` |
 
 ### Page 2 : la France face aux autres pays
 
@@ -66,9 +69,9 @@ pays pour la statistique 6.
 
 | N° | Statistique | Graphique | Fichier utilisé |
 |---|---|---|---|
-| 6 | Classement de 7 pays et moyenne de l'Union européenne | Barres horizontales | `co2_pays_propre.csv` |
-| 7 | Évolution du taux de CO₂ : France, meilleur et moins bon pays de l'Union européenne, moyenne de l'Union | 4 courbes | `co2_pays_propre.csv` |
-| 8 | Sources de production de ces 3 pays | 3 barres empilées | `sources_pays_propre.csv` |
+| 6 | Classement de 7 pays et moyenne de l'Union européenne | Barres horizontales | `6_pays_classement.csv` |
+| 7 | Évolution du taux de CO₂ : France, meilleur et moins bon pays de l'Union européenne, moyenne de l'Union | 4 courbes | `7_pays_evolution_co2.csv` |
+| 8 | Sources de production de ces 3 pays | 3 barres empilées | `8_pays_sources.csv` |
 
 Les 7 pays affichés au départ sont la Suède, la France, l'Espagne, le Royaume-Uni,
 l'Italie, l'Allemagne et la Pologne.
@@ -76,7 +79,7 @@ l'Italie, l'Allemagne et la Pologne.
 ### Règles de calcul
 
 - **Le meilleur et le moins bon** sont les pays de l'Union européenne qui ont le taux de
-  CO₂ le plus bas et le plus haut pour l'année choisie. L'application les calcule : ils ne
+  CO₂ le plus bas et le plus haut pour l'année choisie. Le script les calcule : ils ne
   sont pas écrits dans le code.
 - **Une année n'est proposée** que si les 27 pays de l'Union et le Royaume-Uni ont une
   valeur. Les nouvelles années s'ajoutent ainsi toutes seules.
@@ -95,14 +98,15 @@ hausses, comme celle de 2017 (66 g/kWh).
 ## Composants
 
 ```
-Sources en ligne → data_collector → data/raw → data_processor → data/processed → webapp
+Sources en ligne → data_collector → data/raw → data_processor → data/processed → data_statistics → data/stats → webapp
 ```
 
 | Composant | Rôle | État |
 |---|---|---|
 | `data_collector` | Télécharger les données | Fait |
 | `data_processor` | Nettoyer les données et calculer les moyennes par jour | Fait |
-| `bin/pipeline.sh` et cron | Lancer ces deux étapes chaque jour | Fait |
+| `data_statistics` | Calculer les 8 statistiques | Fait |
+| `bin/pipeline.sh` et cron | Lancer ces étapes chaque jour | Fait |
 | `webapp` | Afficher le tableau de bord (Streamlit) | À faire |
 | Docker | Installer et lancer l'application sur une autre machine | À faire |
 
@@ -121,7 +125,7 @@ Sources en ligne → data_collector → data/raw → data_processor → data/pro
 
 | Partie | Responsable |
 |---|---|
-| Données : extraction, nettoyage, automatisation | Zeinabou |
+| Données : extraction, nettoyage, statistiques, automatisation | Zeinabou |
 | Application : `webapp/` et mot de passe | Lyna |
 | Relecture, tests et document final | Les deux |
 

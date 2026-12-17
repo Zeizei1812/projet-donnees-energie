@@ -10,7 +10,8 @@ Toutes les données sont téléchargées par `data_collector/bin/extract.sh` dan
 - **Période** : depuis le 1er janvier 2015 (variable `DEBUT` dans `extract.sh`)
 - **Contenu** : consommation, production par filière (nucléaire, gaz, éolien,
   solaire, hydraulique…), échanges, émissions de CO₂, au pas de temps infra-horaire
-- **Mise à jour** : retéléchargé s'il a plus de 30 jours
+- **Mise à jour** : retéléchargé à chaque lancement, car RTE y ajoute ou y corrige régulièrement
+  des mois
 
 ## 2. éCO2mix national — temps réel
 
@@ -41,7 +42,8 @@ Toutes les données sont téléchargées par `data_collector/bin/extract.sh` dan
 ## Dictionnaire des variables
 
 Ce dictionnaire décrit les fichiers nettoyés de `data/processed/`, créés par
-`data_processor/bin/preprocess.sh`. Ce sont eux que l'application utilisera.
+`data_processor/bin/preprocess.sh`, puis les statistiques de `data/stats/`, créées par
+`data_statistics/bin/statistiques.sh`. L'application lit les fichiers de `data/stats/`.
 
 Les puissances sont en **mégawatts (MW)** : elles indiquent ce qui est consommé ou
 produit à un instant donné, et non une quantité d'énergie cumulée (en MWh).
@@ -127,6 +129,26 @@ pourcentages de l'électricité produite : leur somme fait 100 % pour chaque lig
 
 Une case vide signifie que la source ne donne pas de valeur. Cela concerne quelques
 pays seulement, aucun dans l'Union européenne ni au Royaume-Uni.
+
+### Fichiers de `data/stats/` : les 8 statistiques de l'application
+
+Le nom du fichier indique la zone : `france` pour la France seule (données RTE), `pays`
+pour la comparaison entre pays (Our World in Data). Les taux de CO₂ sont en g/kWh. Les
+statistiques sur la France s'arrêtent au dernier jour complet.
+
+| Fichier | Une ligne correspond à | Colonnes |
+|---|---|---|
+| `1_france_chiffres_cles.csv` | le dernier jour complet | `date`, `consommation` (MW), `part_renouvelable` (%), `taux_co2` |
+| `2_france_evolution_co2.csv` | un jour | `date`, `taux_co2` |
+| `3_france_production_par_source.csv` | un jour | `date`, puis la production moyenne de chaque source (MW) |
+| `4_france_co2_par_heure_et_jour.csv` | une année, un jour de la semaine et une heure | `annee`, `jour` (1 = lundi), `nom_jour`, `heure` (0 à 23), `taux_co2` |
+| `5_france_co2_par_mois.csv` | un mois | `annee`, `mois` (1 à 12), `nom_mois`, `taux_co2` |
+| `6_pays_classement.csv` | une année et un pays, du plus propre au plus polluant | `annee`, `code`, `pays`, `taux_co2`, `moyenne_ue`, `affiche_par_defaut` (oui pour les 7 pays du départ) |
+| `7_pays_evolution_co2.csv` | une année choisie, une année et un pays | `annee_choisie`, `annee`, `role` (France, Meilleur, Moins bon ou Moyenne), `pays`, `taux_co2` |
+| `8_pays_sources.csv` | une année et un pays | `annee`, `role`, `pays`, puis la part de chaque source (%) |
+
+Pour le fichier 7, on garde les lignes où `annee_choisie` est l'année du filtre. Elles
+donnent les 4 courbes complètes, avec le meilleur et le moins bon pays de cette année-là.
 
 ## Points d'attention
 
