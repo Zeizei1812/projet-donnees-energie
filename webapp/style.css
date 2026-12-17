@@ -1,123 +1,68 @@
-/* Style de l'appli « Électricité propre »
-   Chargé par webapp/app.py. Les couleurs de base (fond, texte, vert)
-   sont aussi dans .streamlit/config.toml. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap');
 
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500&display=swap");
-
-/* ---------- Couleurs de la charte ---------- */
 :root {
-  --fond: #FAF8F3;          /* crème */
-  --fond-carte: #F1EDE4;    /* crème plus foncé : encadrés */
-  --blanc: #FFFFFF;
-  --texte: #1F2933;         /* gris très foncé */
-  --texte-doux: #5F6B76;    /* légendes, sources */
-  --trait: #E4DED2;         /* bordures fines */
-  --vert: #0F6E56;          /* propre, renouvelables */
-  --vert-clair: #7FB8A4;    /* nucléaire */
-  --brique: #C2410C;        /* fossiles, émetteur */
+  --fond: #FAF8F3;
+  --fond-carte: #F1EDE4;
+  --texte: #1F2933;
+  --texte-doux: #5F6B76;
+  --trait: #E4DED2;
+  --vert: #0F6E56;
+  --vert-clair: #E3F0EA;
+  --brique: #C2410C;
 }
 
-/* ---------- Polices ---------- */
-html, body, [class*="css"], .stMarkdown, p, li, label, input, select, button {
-  font-family: "Inter", sans-serif;
-  color: var(--texte);
-}
+/* ---- base ---------------------------------------------------------------- */
+html, body, [class*="css"], .stMarkdown, p, label { font-family: 'Inter', sans-serif; color: var(--texte); }
+h1, h2, h3 { font-family: 'Fraunces', serif !important; color: var(--texte); letter-spacing: -0.01em; }
+h1 { font-size: 2.6rem !important; font-weight: 600 !important; line-height: 1.15 !important; max-width: 820px; }
+h2 { font-size: 1.6rem !important; font-weight: 500 !important; margin-top: 2.6rem !important;
+     padding-top: 1.4rem !important; border-top: 1px solid var(--trait); }
+.block-container { max-width: 1180px; padding-top: 2.5rem; padding-bottom: 4rem; }
+footer, #MainMenu { visibility: hidden; }
 
-h1, h2, h3 {
-  font-family: "Fraunces", serif !important;
-  font-weight: 400 !important;
-  color: var(--texte);
-  letter-spacing: -0.01em;
-}
-h1 { font-size: 2.9rem !important; line-height: 1.1 !important; }
-h2 { font-size: 1.8rem !important; line-height: 1.2 !important; }
+/* ---- textes ------------------------------------------------------------- */
+.surtitre { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem;
+            font-weight: 600; color: var(--vert); margin-bottom: 0.2rem; }
+.chapeau { font-size: 1.15rem; line-height: 1.6; color: var(--texte-doux); max-width: 720px; margin-bottom: 1.6rem; }
+.lecture { font-size: 0.98rem; line-height: 1.6; color: var(--texte-doux); max-width: 760px;
+           border-left: 3px solid var(--vert); padding-left: 0.9rem; margin-top: 0.4rem; }
+.lecture b { color: var(--texte); }
+.source { font-size: 0.8rem; color: var(--texte-doux); margin-top: 2.5rem; }
 
-/* ---------- Mise en page ---------- */
-.block-container {
-  max-width: 1180px;
-  padding-top: 2rem;
-  padding-bottom: 4rem;
-}
+/* ---- chiffres clés ------------------------------------------------------ */
+.rangee { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0.5rem 0 1rem; }
+.rangee.petite { grid-template-columns: 1fr 1fr; margin: 0.8rem 0 1.2rem; }
+.case { background: var(--fond-carte); border-radius: 14px; padding: 16px 18px; }
+.case.verte { background: var(--vert-clair); }
+.case-titre { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--texte-doux); }
+.case-valeur { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 600; margin-top: 4px; }
+.case-valeur span { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 400; color: var(--texte-doux); }
+.case.verte .case-valeur { color: var(--vert); }
+.case-detail { font-size: 0.8rem; color: var(--texte-doux); margin-top: 2px; }
+.rangee.petite .case-valeur { font-size: 1.5rem; }
 
-/* Cacher le menu et le pied de page de Streamlit */
-header[data-testid="stHeader"] { background: transparent; }
-footer { visibility: hidden; }
-#MainMenu { visibility: hidden; }
+/* ---- panneau pays (carte) ----------------------------------------------- */
+.panneau { background: white; border: 1px solid var(--trait); border-radius: 16px; padding: 22px 24px; }
+.panneau h2 { border: none !important; margin: 0 !important; padding: 0 !important; font-size: 1.8rem !important; }
+.rang { color: var(--texte-doux); margin: 2px 0 10px; font-size: 0.9rem; }
+.grand-chiffre { font-family: 'Fraunces', serif; font-size: 3rem; font-weight: 600; line-height: 1; }
+.grand-chiffre span { font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 400; color: var(--texte-doux); }
+.ligne-source { display: grid; grid-template-columns: 26px 105px 1fr 46px; align-items: center;
+                gap: 8px; padding: 6px 0; border-top: 1px solid var(--trait); font-size: 0.9rem; }
+.ligne-source b { text-align: right; font-weight: 600; }
+.icone { width: 20px; height: 20px; fill: none; stroke: var(--texte); stroke-width: 1.5;
+         stroke-linecap: round; stroke-linejoin: round; }
+.barre { background: var(--fond-carte); border-radius: 4px; height: 8px; overflow: hidden; }
+.barre div { height: 100%; border-radius: 4px; }
 
-/* ---------- Petits éléments réutilisables ---------- */
+/* ---- graphiques et widgets ---------------------------------------------- */
+[data-testid="stPlotlyChart"] { background: var(--fond-carte); border-radius: 16px; padding: 10px; }
+[data-testid="stSlider"], [data-testid="stMultiSelect"] { max-width: 520px; }
 
-/* Sur-titre en petites capitales : <p class="surtitre">L'Europe · 2024</p> */
-.surtitre {
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--texte-doux);
-  margin: 0 0 0.4rem;
-}
+/* navigation en haut */
+[data-testid="stTopNavLink"] { font-weight: 500; }
 
-/* Phrase d'introduction sous le titre */
-.chapeau {
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: #4A5560;
-  max-width: 640px;
-}
-
-/* Source sous un graphique */
-.source {
-  font-size: 0.75rem;
-  color: #6B7580;
-  margin-top: 0.4rem;
-}
-
-/* Panneau blanc à droite de la carte */
-.panneau {
-  background: var(--blanc);
-  border: 1px solid var(--trait);
-  border-radius: 16px;
-  padding: 1.5rem;
-}
-
-/* Grand chiffre (ex. 40 g CO₂/kWh) */
-.grand-chiffre {
-  font-family: "Fraunces", serif;
-  font-size: 3.5rem;
-  line-height: 1;
-  margin: 0;
-}
-.grand-chiffre span {
-  font-family: "Inter", sans-serif;
-  font-size: 0.95rem;
-  color: var(--texte-doux);
-  margin-left: 0.5rem;
-}
-
-/* Petites cases « Bas carbone » / « Renouvelable » */
-.case {
-  border-radius: 12px;
-  padding: 0.75rem 0.9rem;
-  background: var(--fond-carte);
-}
-.case.verte { background: #E6F1EC; color: #0B3D30; }
-.case p { margin: 0; font-size: 0.8rem; }
-.case strong { font-size: 1.5rem; font-weight: 500; }
-
-/* Une ligne de source : icône, nom, barre, pourcentage */
-.ligne-source {
-  display: grid;
-  grid-template-columns: 26px 110px 1fr 44px;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-  margin: 0.45rem 0;
-}
-.barre { height: 10px; background: #ECE6DA; border-radius: 5px; }
-.barre div { height: 10px; border-radius: 5px; }
-.ligne-source .valeur { text-align: right; font-variant-numeric: tabular-nums; }
-
-/* Encadré de la carte */
-[data-testid="stPlotlyChart"] {
-  background: var(--fond-carte);
-  border-radius: 16px;
-  padding: 0.5rem;
+@media (max-width: 800px) {
+  .rangee { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 2rem !important; }
 }
