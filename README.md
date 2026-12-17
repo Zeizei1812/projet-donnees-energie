@@ -20,11 +20,13 @@ cd projet-donnees-energie
 
 Prérequis : `bash` et `curl` (présents par défaut sur macOS et Linux).
 
-`pipeline.sh` lance deux étapes, et s'arrête si la première échoue :
+`pipeline.sh` lance trois étapes, et s'arrête si l'une d'elles échoue :
 
-1. `extract.sh` télécharge quatre fichiers CSV dans `data/raw/`. Le temps réel est
-   retéléchargé à chaque fois, les trois autres seulement s'ils ont plus de 30 jours.
+1. `extract.sh` télécharge quatre fichiers CSV dans `data/raw/`. Les deux
+   fichiers RTE sont retéléchargés à chaque fois, les deux fichiers pays seulement s'ils
+   ont plus de 30 jours.
 2. `preprocess.sh` les nettoie et écrit le résultat dans `data/processed/`.
+3. `statistiques.sh` calcule les 8 statistiques de l'application, dans `data/stats/`.
 
 Chaque exécution est notée dans `logs/pipeline.log`.
 
@@ -73,11 +75,14 @@ Détails dans [docs/donnees.md](docs/donnees.md).
 ```
 .
 ├── bin/
-│   └── pipeline.sh       # lance les deux étapes ci-dessous (à programmer avec cron)
+│   └── pipeline.sh       # lance les trois étapes ci-dessous (à programmer avec cron)
 ├── data_collector/
 │   └── bin/extract.sh    # 1. téléchargement des données
 ├── data_processor/
 │   └── bin/preprocess.sh # 2. nettoyage des données
+├── data_statistics/
+│   ├── bin/statistiques.sh # 3. calcul des statistiques
+│   └── conf/pays.csv       # pays comparés, avec leur nom en français
 ├── docs/
 │   ├── conception.md # persona, besoins, risques
 │   ├── donnees.md    # sources et dictionnaire des variables
@@ -86,6 +91,7 @@ Détails dans [docs/donnees.md](docs/donnees.md).
 ├── uv.lock           # versions exactes de toutes les bibliothèques
 ├── data/raw/         # données brutes (ignoré par git)
 ├── data/processed/   # données nettoyées (ignoré par git)
+├── data/stats/       # statistiques lues par l'application (ignoré par git)
 └── logs/             # journaux d'exécution (ignoré par git)
 ```
 
