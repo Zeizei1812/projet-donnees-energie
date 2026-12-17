@@ -1,0 +1,7 @@
+# Lance l'appli en une commande : docker compose up --build
+services:
+  appli:
+    build: .
+    image: electricite-propre
+    ports:
+      - "8501:8501"
