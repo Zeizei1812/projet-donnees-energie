@@ -1,4 +1,3 @@
-chmod +x bin/lancer.sh
 #!/bin/bash
 # Lance l'appli avec Docker, en vérifiant d'abord que Docker est prêt
 
