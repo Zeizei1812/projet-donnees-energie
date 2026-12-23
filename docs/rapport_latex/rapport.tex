@@ -182,7 +182,7 @@ Une fois la chaîne construite, il fallait qu'elle fonctionne sans intervention.
 
 Pour que l'application fonctionne sur n'importe quel poste, elle est livrée dans un conteneur Docker. L'image contient Python, les bibliothèques et le code ; au démarrage, le conteneur actualise les données puis lance l'application. Une seule commande, \cod{bash bin/lancer.sh}, vérifie que Docker est disponible puis démarre l'ensemble, accessible à l'adresse \cod{http://localhost:8501}. Le fichier \cod{docker-compose.yml} décrit ce lancement : la commande \cod{docker compose up -{}-build} fonctionne à l'identique sous Windows, macOS et Linux, et un fichier \cod{.gitattributes} garantit que les scripts bash ne sont pas altérés sous Windows. Ce déploiement a été validé à partir d'une copie vierge du dépôt GitHub.
 
-L'application est pour l'instant diffusée en version bêta, avec un accès restreint. Un mot de passe, communiqué sur demande par l'équipe, protège l'entrée ; il est stocké dans un fichier local (\cod{.streamlit/secrets.toml}) exclu du dépôt Git, afin de ne jamais être publié.
+L'application est pour l'instant diffusée en version bêta, avec un accès restreint : un mot de passe, communiqué sur demande par l'équipe, est demandé à l'ouverture. Il n'apparaît jamais en clair, ni dans le code ni sur GitHub : l'application n'en conserve que l'empreinte (\textit{hash} SHA-256), à partir de laquelle on ne peut pas retrouver le mot de passe.
 
 La qualité des résultats a également été contrôlée. Les huit indicateurs ont été recalculés par une seconde méthode indépendante, avec des résultats identiques, et le code comme chaque variable sont documentés (README, dictionnaire des variables, document de conception).
 

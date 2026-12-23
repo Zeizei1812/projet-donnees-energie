@@ -1,3 +1,4 @@
+import hashlib
 import hmac
 from pathlib import Path
 
@@ -487,19 +488,19 @@ def page_monde():
 
 
 # ---------------------------------------------------------------------------
-# Mot de passe : l'appli ne s'affiche qu'après le bon mot de passe
-# (il est rangé dans .streamlit/secrets.toml, qui n'est jamais envoyé sur GitHub)
+# Mot de passe de la version bêta
+# Le code ne contient pas le mot de passe, seulement son empreinte (hash SHA-256) :
+# on peut calculer l'empreinte à partir du mot de passe, mais pas retrouver le mot de passe
+# à partir de l'empreinte. Pour changer de mot de passe, remplacer l'empreinte par le résultat de :
+#   python3 -c "import hashlib; print(hashlib.sha256('nouveau-mot-de-passe'.encode()).hexdigest())"
 # ---------------------------------------------------------------------------
+
+EMPREINTE_MOT_DE_PASSE = "a9e4bb04b2be3897aa31e459f6aad429a897e7096c3b0c71b33a3cca5456165e"
+
 
 def verifier_mot_de_passe():
     if st.session_state.get("connecte"):
         return
-
-    try:
-        attendu = st.secrets["mot_de_passe"]
-    except Exception:
-        st.error("Mot de passe non configuré : crée le fichier .streamlit/secrets.toml (voir le README, section 3).")
-        st.stop()
 
     html('<div class="connexion">'
          '<svg class="eclair" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
@@ -512,7 +513,8 @@ def verifier_mot_de_passe():
         saisi = st.text_input("Mot de passe", type="password", placeholder="••••••••")
         valider = st.form_submit_button("C'est parti", icon=":material/bolt:")
     if valider:
-        if hmac.compare_digest(saisi.encode(), str(attendu).encode()):   # comparaison sûre, accents compris
+        empreinte = hashlib.sha256(saisi.encode()).hexdigest()       # accents compris
+        if hmac.compare_digest(empreinte, EMPREINTE_MOT_DE_PASSE):       # comparaison sûre
             st.session_state["connecte"] = True
             st.rerun()
         st.error("Raté ! Ce n'est pas le bon mot de passe.")
