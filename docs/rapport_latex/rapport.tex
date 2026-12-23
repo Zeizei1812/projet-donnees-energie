@@ -73,7 +73,7 @@ Pour rendre ces informations accessibles, nous avons développé \textit{Watt pr
 
 La transition énergétique repose en grande partie sur l'électrification des usages : véhicules électriques, pompes à chaleur, appareils connectés. Ce choix n'est pourtant efficace que si l'électricité consommée est elle-même peu carbonée. Or son intensité carbone, c'est-à-dire la quantité de \co{} émise pour produire un kWh, dépend des centrales en fonctionnement : elle change d'un pays à l'autre et, dans un même pays, d'une année, d'une saison et d'une heure à l'autre. Savoir \emph{quand} et \emph{où} l'électricité est la plus propre devient donc une information utile à chacun.
 
-Cette question ne concerne pas que les particuliers. La directive européenne CSRD et, en France, le bilan des émissions de gaz à effet de serre (BEGES) imposent à de nombreuses entreprises de déclarer leurs émissions, dont celles liées à l'électricité achetée (le \og scope 2\fg{}). Les mêmes données leur sont donc utiles, ce qui fait des entreprises un public secondaire de l'application.
+Cet enjeu ne concerne pas que les particuliers. La directive européenne CSRD et, en France, le bilan des émissions de gaz à effet de serre (BEGES) imposent à de nombreuses entreprises de déclarer leurs émissions, dont celles liées à l'électricité achetée (le \og scope 2\fg{}). Pour elles, c'est un enjeu business : une obligation de déclaration, mais aussi un levier pour réduire leurs émissions et valoriser leur démarche auprès de leurs clients.
 
 Ces données sont publiques, mais peu accessibles. RTE, gestionnaire du réseau électrique français, publie toutes les 15 à 30 minutes la consommation, la production de chaque source et une estimation du \co{} émis. Ember, centre de recherche indépendant sur l'énergie, publie chaque année ces indicateurs pour tous les pays, repris par Our World in Data. Ces données sont toutefois volumineuses (plus de 40 Mo et une quarantaine de colonnes pour le seul historique RTE), réparties entre données validées et données temps réel, et demandent des compétences techniques pour en tirer une information utile.
 
@@ -83,12 +83,12 @@ Ces données sont publiques, mais peu accessibles. RTE, gestionnaire du réseau 
 Ce constat nous a conduites à formuler la question à laquelle le projet cherche à répondre :
 
 \begin{quote}
-\itshape Comment rendre compréhensible et concrète, pour le grand public, l'empreinte carbone de l'électricité, à partir de données publiques fiables, mises à jour chaque jour et lisibles sans compétence technique ?
+\itshape Comment aider particuliers et entreprises à comprendre et à réduire l'empreinte carbone de leur consommation d'électricité, à partir de données publiques fiables, mises à jour chaque jour et lisibles sans compétence technique ?
 \end{quote}
 
 Cette question se décline en trois besoins : \textbf{comprendre} (d'où vient mon électricité, combien de \co{} émet-elle et comment cela évolue-t-il ?), \textbf{agir} (à quels moments consommer pour polluer moins ?) et \textbf{se situer} (comment la France se compare-t-elle aux autres pays européens ?).
 
-Pour concevoir la solution, nous nous sommes placées du point de vue de son futur utilisateur : un particulier curieux, par exemple une étudiante ou un salarié, qui entend parler d'énergie dans l'actualité mais n'a jamais regardé les données. Il n'a ni le temps ni les compétences pour traiter des fichiers bruts. Il attend des réponses simples, visuelles et utiles au quotidien : quand lancer ses machines, pourquoi la France émet moins que ses voisins.
+Pour concevoir la solution, nous nous sommes placées du point de vue de ses deux utilisateurs. Le premier est une responsable développement durable en entreprise : elle doit rendre compte des émissions à sa direction et proposer des actions de réduction. Le second est un particulier curieux, par exemple une étudiante, qui entend parler d'énergie dans l'actualité mais n'a jamais regardé les données. Aucun des deux n'a le temps ni les compétences pour traiter des fichiers bruts : ils attendent des réponses simples, visuelles et utiles, comme le meilleur moment pour consommer ou la place de la France face à ses voisins.
 
 % =====================================================================
 \section{La solution proposée}

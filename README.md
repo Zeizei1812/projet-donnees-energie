@@ -2,6 +2,8 @@
  
 **Comprendre, en un coup d'œil, l'électricité que l'on consomme : d'où elle vient, ce qu'elle émet et quand l'utiliser pour polluer moins**
  
+Projet d'ingénierie du code · M2 MOSEF · Université Paris 1 Panthéon-Sorbonne · Décembre 2026
+ 
 | Équipe | Rôle |
 |---|---|
 | AMADOU HAINIKOYE Zeinabou | Données, statistiques, automatisation, documentation |
@@ -19,16 +21,17 @@ combien de CO₂ elle émet. Pourtant, cette empreinte change beaucoup selon l'h
 l'année et le pays. Les données existent et sont publiques (RTE, Ember), mais elles sont
 volumineuses, techniques et dispersées : impossible de s'en servir sans compétences en données.
  
-> **Comment rendre compréhensible et concrète, pour le grand public, l'empreinte carbone de
-> l'électricité, à partir de données publiques fiables, mises à jour chaque jour et lisibles
-> sans compétence technique ?**
+> **Comment aider particuliers et entreprises à comprendre et à réduire l'empreinte carbone de
+> leur consommation d'électricité, à partir de données publiques fiables, mises à jour chaque
+> jour et lisibles sans compétence technique ?**
  
 Cette question se décline en trois besoins. **Comprendre** d'où vient son électricité et
 combien de CO₂ elle émet. **Agir** en choisissant les moments où consommer pour polluer moins.
 **Se situer** en comparant la France aux autres pays européens.
  
-Les mêmes informations servent aussi aux entreprises, qui doivent déclarer les émissions liées
-à leur consommation d'électricité et peuvent décaler leurs usages flexibles.
+Pour les entreprises, c'est un enjeu business : elles doivent déclarer les émissions liées à
+leur consommation d'électricité (CSRD, bilan carbone) et peuvent les réduire en décalant leurs
+usages flexibles ou en choisissant où implanter leurs activités.
  
 ## 2. La solution
  
@@ -105,7 +108,7 @@ ce fichier, l'application démarre mais affiche « Mot de passe non configuré �
  
 Le script `lancer.sh` vérifie que Docker est disponible, construit l'image puis démarre le
 conteneur ; `docker compose up --build` fait la même chose sans la vérification. Au démarrage,
-le conteneur télécharge et prépare les données (environ une minute), puis lance l'application.
+le conteneur télécharge et prépare les données (quelques minutes), puis lance l'application.
 Lorsque le terminal affiche `You can now view your Streamlit app`, ouvrir
 **http://localhost:8501** et saisir le mot de passe.
  

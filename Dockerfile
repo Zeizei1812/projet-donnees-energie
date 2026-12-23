@@ -1,4 +1,4 @@
-# Image de l'appli « Électricité propre »
+# Image de l'appli « Watt propre »
 # Construire : docker build -t electricite-propre .
 # Lancer     : docker run -p 8501:8501 electricite-propre
 
