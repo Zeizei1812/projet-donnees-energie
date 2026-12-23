@@ -2,18 +2,24 @@
 
 ## Branches
 
-- `main` : version qui fonctionne, on n'y pousse pas directement.
-- Une branche par tâche : `prenom/sujet` (ex. `lyna/exploration-eco2mix`).
-- On fusionne dans `main` par une *pull request*, relue par l'autre.
+Nous suivons le GitFlow vu en cours :
+
+- `main` : la version finale, celle qui est évaluée. On n'y pousse jamais directement.
+- `develop` : la version en cours, où l'on rassemble le travail terminé.
+- `feature/sujet` : une branche par tâche, créée depuis `develop`
+  (ex. `feature/dashboard`).
+
+Une branche `feature` est fusionnée dans `develop` par une *pull request*, testée et
+relue par l'autre. Quand `develop` est stable, on la fusionne dans `main`.
 
 ## Routine
 
 ```bash
-git switch main && git pull          # se mettre à jour
-git switch -c prenom/sujet           # nouvelle branche
+git switch develop && git pull       # se mettre à jour
+git switch -c feature/sujet          # nouvelle branche
 # ... travail ...
 git add -A && git commit -m "feat: ..."
-git push -u origin prenom/sujet      # puis ouvrir la PR sur GitHub
+git push -u origin feature/sujet     # puis ouvrir la PR vers develop sur GitHub
 ```
 
 ## Messages de commit
@@ -23,5 +29,5 @@ Préfixes courts : `feat:` (ajout), `fix:` (correction), `docs:`, `data:`
 
 ## Données
 
-On ne commite jamais `data/` ni `logs/` : ils se régénèrent avec `./extract.sh`.
-Pour ajouter une source, on modifie `extract.sh` **et** `docs/donnees.md`.
+On ne commite jamais `data/` ni `logs/` : ils se régénèrent avec `./bin/pipeline.sh`.
+Pour ajouter une source, on modifie `data_collector/bin/extract.sh` **et** `docs/donnees.md`.

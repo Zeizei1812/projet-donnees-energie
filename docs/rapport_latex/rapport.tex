@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{icomma}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Bleu marine de l'Université Paris 1 Panthéon-Sorbonne
+\definecolor{marine}{RGB}{27,54,93}
+\titleformat{\section}{\normalfont\Large\bfseries\color{marine}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\captionsetup{font=small,labelfont=bf,labelsep=endash}
+\newcommand{\notelecture}[2]{\par\noindent\parbox{\linewidth}{\footnotesize\textit{\textbf{#1 :} #2}}}
+\newcommand{\cod}[1]{\texttt{\small #1}}
+\newcommand{\co}{CO\textsubscript{2}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\hypersetup{pdftitle={Watt propre - Rapport de projet},
+            pdfauthor={AMADOU HAINIKOYE Zeinabou, ROUMANE Lyna}}
+
+\begin{document}
+
+% ===================================================================== page de garde
+\begin{titlepage}
+\centering
+{\Large\bfseries Master 2 MoSEF\par}
+\vspace{1.4cm}
+{\LARGE\bfseries Watt propre\par}
+\vspace{0.3cm}
+{\large Comprendre l'empreinte carbone de l'électricité\\ à partir de données publiques, en France et en Europe\par}
+\vspace{1.6cm}
+\includegraphics[width=0.55\textwidth]{logo_paris1.png}\par
+\vspace{0.6cm}
+{\normalsize Projet d'ingénierie du code\par}
+\vfill
+{\bfseries AMADOU HAINIKOYE Zeinabou\\ ROUMANE Lyna\par}
+\vspace{0.8cm}
+{\small Code source : \href{https://github.com/Zeizei1812/projet-donnees-energie}{github.com/Zeizei1812/projet-donnees-energie}\par}
+\vfill
+{\bfseries Université Paris 1 Panthéon-Sorbonne\\ Date : 23 décembre 2026\par}
+\end{titlepage}
+
+% ===================================================================== sommaire
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction}
+
+Tout le monde consomme de l'électricité, mais peu de gens savent comment elle est produite ni combien de \co{} elle émet. Pourtant, cette empreinte varie fortement selon l'heure, la saison, l'année et le pays, et les données publiques qui la décrivent restent difficiles à exploiter sans compétences techniques.
+
+Pour rendre ces informations accessibles, nous avons développé \textit{Watt propre}, une application web qui récupère chaque jour les données de RTE et d'Ember, les fiabilise et les transforme en huit indicateurs présentés de façon visuelle et ludique, sur la France et sur l'Europe. L'application se déploie en une seule commande grâce à Docker. Ses premiers résultats montrent que l'électricité française n'a jamais été aussi peu carbonée qu'en 2025, mais qu'il reste, selon le moment de consommation, de vrais gestes simples pour polluer moins.
+
+% =====================================================================
+\section{Contexte et enjeux}
+
+La transition énergétique repose en grande partie sur l'électrification des usages : véhicules électriques, pompes à chaleur, appareils connectés. Ce choix n'est pourtant efficace que si l'électricité consommée est elle-même peu carbonée. Or son intensité carbone, c'est-à-dire la quantité de \co{} émise pour produire un kWh, dépend des centrales en fonctionnement : elle change d'un pays à l'autre et, dans un même pays, d'une année, d'une saison et d'une heure à l'autre. Savoir \emph{quand} et \emph{où} l'électricité est la plus propre devient donc une information utile à chacun.
+
+Cet enjeu ne concerne pas que les particuliers. La directive européenne CSRD et, en France, le bilan des émissions de gaz à effet de serre (BEGES) imposent à de nombreuses entreprises de déclarer leurs émissions, dont celles liées à l'électricité achetée (le \og scope 2\fg{}). Pour elles, c'est un enjeu business : une obligation de déclaration, mais aussi un levier pour réduire leurs émissions et valoriser leur démarche auprès de leurs clients.
+
+Ces données sont publiques, mais peu accessibles. RTE, gestionnaire du réseau électrique français, publie toutes les 15 à 30 minutes la consommation, la production de chaque source et une estimation du \co{} émis. Ember, centre de recherche indépendant sur l'énergie, publie chaque année ces indicateurs pour tous les pays, repris par Our World in Data. Ces données sont toutefois volumineuses (plus de 40 Mo et une quarantaine de colonnes pour le seul historique RTE), réparties entre données validées et données temps réel, et demandent des compétences techniques pour en tirer une information utile.
+
+% =====================================================================
+\section{Problématique}
+
+Ce constat nous a conduites à formuler la question à laquelle le projet cherche à répondre :
+
+\begin{quote}
+\itshape Comment aider particuliers et entreprises à comprendre et à réduire l'empreinte carbone de leur consommation d'électricité, à partir de données publiques fiables, mises à jour chaque jour et lisibles sans compétence technique ?
+\end{quote}
+
+Cette question se décline en trois besoins : \textbf{comprendre} (d'où vient mon électricité, combien de \co{} émet-elle et comment cela évolue-t-il ?), \textbf{agir} (à quels moments consommer pour polluer moins ?) et \textbf{se situer} (comment la France se compare-t-elle aux autres pays européens ?).
+
+Pour concevoir la solution, nous nous sommes placées du point de vue de ses deux utilisateurs. Le premier est une responsable développement durable en entreprise : elle doit rendre compte des émissions à sa direction et proposer des actions de réduction. Le second est un particulier curieux, par exemple une étudiante, qui entend parler d'énergie dans l'actualité mais n'a jamais regardé les données. Aucun des deux n'a le temps ni les compétences pour traiter des fichiers bruts : ils attendent des réponses simples, visuelles et utiles, comme le meilleur moment pour consommer ou la place de la France face à ses voisins.
+
+% =====================================================================
+\section{La solution proposée}
+
+Pour répondre à ces besoins, nous avons développé une application web en trois pages. La page \og Pour vous\fg{} traduit les données RTE en conseils concrets : la situation du jour, le meilleur créneau pour consommer et trois réflexes simples. La page \og La France\fg{} présente l'évolution et les causes de l'intensité carbone, toujours à partir des données RTE. La page \og Le monde\fg{}, construite sur les données Ember, propose une carte interactive du continent et compare la France aux autres pays. Chaque besoin correspond à un indicateur (tableau~1).
+
+\begin{table}[H]
+\centering
+\caption*{\textbf{Tableau 1} -- Des besoins de l'utilisateur aux indicateurs de l'application}
+\small
+\begin{tabular}{>{\raggedright}p{4cm} >{\raggedright}p{8.6cm} c}
+\toprule
+\textbf{Besoin} & \textbf{Réponse de l'application} & \textbf{Indicateur} \tabularnewline
+\midrule
+Savoir où on en est aujourd'hui & Intensité carbone du dernier jour complet, avec un verdict simple, part renouvelable et consommation & 1 \tabularnewline
+Comprendre l'évolution & Évolution de l'intensité carbone, jour par jour depuis 2015 & 2 \tabularnewline
+Comprendre les causes & Production par source : nucléaire, renouvelables, fossiles & 3 \tabularnewline
+Savoir quand consommer & Intensité selon l'heure et le jour de la semaine, puis selon le mois, et trois réflexes qui en découlent & 4 et 5 \tabularnewline
+Se situer en Europe & Carte et classement des pays, avec la moyenne de l'Union européenne & 6 \tabularnewline
+Suivre l'écart dans le temps & France, meilleur et moins bon pays de l'Union, moyenne de l'Union & 7 \tabularnewline
+Expliquer les écarts & Sources de production de la France et des deux pays extrêmes & 8 \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+L'utilisateur choisit l'année, les jours (semaine ou week-end), les pays comparés ou le pays détaillé sur la carte. Chaque graphique est accompagné d'une courte note de lecture, rédigée automatiquement à partir des données, et la source est citée sur chaque page. Les données sont actualisées chaque jour, sans intervention.
+
+L'interface est développée avec Streamlit, qui permet de construire une application web en Python, et plotly, pour des graphiques interactifs (survol, carte). Pour qu'elle reste accessible sans compétence technique, nous lui avons donné une identité visuelle simple et ludique : des titres courts, un ton direct (\og Le saviez-vous ?\fg{}), un code couleur constant (vert pour les moments propres, orange pour ceux à éviter) et une note de lecture qui dit en une phrase ce que montre chaque graphique, sans avoir à lire les axes.
+
+% =====================================================================
+\section{Résultats et recommandations}
+
+Les indicateurs calculés par l'application permettent déjà de répondre aux trois besoins identifiés. Nous présentons ici les principaux enseignements, à partir des données disponibles au 22 décembre 2026.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{figure1.png}
+\caption*{\textbf{Figure 1} -- Intensité carbone annuelle en France}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering
+\includegraphics[width=\textwidth]{figure2.png}
+\caption*{\textbf{Figure 2} -- Intensité selon l'heure et le jour, 2025}
+\end{minipage}
+\notelecture{Lecture}{en 2025, l'électricité française émet en moyenne 17 g de \co{} par kWh ; en orange, les années de hausse. À droite, plus la case est verte, plus l'électricité est propre à ce moment-là.}
+\notelecture{Source}{RTE éCO2mix (émissions directes) ; calculs des auteurs.}
+\end{figure}
+
+\subsection{Comprendre : une baisse nette, mais irrégulière}
+
+L'intensité carbone de l'électricité française passe de 45 g de \co{} par kWh en 2015 à 17 g en 2025, son plus bas niveau sur la période (figure~1). La baisse n'est toutefois pas linéaire : l'intensité remonte en 2017 (66 g) et en 2022 (52 g). Les données de production montrent que, ces années-là, le nucléaire produit moins et que les énergies fossiles prennent le relais (près de 11\,\% de la production en 2022, contre 3\,\% en 2025). Autrement dit, à consommation égale, l'empreinte de chacun peut varier sensiblement d'une année à l'autre.
+
+\subsection{Agir : le moment de consommation est un levier}
+
+En 2025, l'électricité est la plus propre le dimanche à midi (13 g/kWh) et la plus carbonée le mercredi à 20 h (24 g), soit un écart de près de moitié (figure~2). Le week-end est plus propre que la semaine (15 g contre 18 g), et le printemps bien plus que l'hiver (9 g en mai, 29 g en janvier). Il en découle une première recommandation, reprise dans les trois réflexes de l'application : lancer les usages qui peuvent attendre (lave-linge, lave-vaisselle, recharge d'un véhicule) en milieu de journée et le week-end, et éviter le début de soirée en semaine. Une entreprise peut appliquer le même principe à ses usages flexibles, comme la production d'eau chaude ou les calculs informatiques non urgents.
+
+\subsection{Se situer : la France parmi les meilleurs élèves européens}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figure3.png}
+\caption*{\textbf{Figure 3} -- Intensité carbone de l'électricité en Europe, 2025}
+\notelecture{Lecture}{la France émet 41 g de \co{} équivalent par kWh, cinq fois moins que la moyenne de l'Union européenne.}
+\notelecture{Source}{Ember via Our World in Data (cycle de vie, non comparable aux valeurs RTE) ; calculs des auteurs.}
+\end{figure}
+
+Avec 41 g de \co{} équivalent par kWh en 2025, la France émet cinq fois moins que la moyenne de l'Union européenne (210 g) ; seule la Suède fait mieux (35 g). À l'opposé, la Pologne émet 589 g, soit 14 fois plus que la France, car la moitié de son électricité provient encore du charbon. Entre 2015 et 2025, l'Union progresse toutefois plus vite que la France ($-40$\,\% contre $-30$\,\%), car elle partait de plus haut. Ces écarts montrent que la façon dont un pays produit son électricité pèse bien plus que les gestes individuels : c'est le message que la page \og Le monde\fg{} cherche à rendre visible. Pour une entreprise implantée dans plusieurs pays, localiser les activités les plus consommatrices d'électricité dans les pays les moins carbonés réduit fortement son empreinte.
+
+% =====================================================================
+\section{Architecture technique}
+
+Derrière ces résultats se trouve une chaîne de traitement en quatre étapes, chacune rangée dans un dossier dédié :
+\begin{center}
+\small Sources publiques $\rightarrow$ Extraction (\cod{data\_collector}) $\rightarrow$ Nettoyage (\cod{data\_processor})\\
+$\rightarrow$ Statistiques (\cod{data\_statistics}) $\rightarrow$ Application (\cod{webapp})
+\end{center}
+
+Les trois premières étapes sont écrites en bash, avec \cod{curl} pour le téléchargement et \cod{awk} pour les calculs. Le script \cod{pipeline.sh} les enchaîne et s'interrompt si l'une d'elles échoue. Les huit indicateurs sont enregistrés dans des fichiers CSV, que l'application, développée en Python avec Streamlit et plotly, se contente d'afficher. Plusieurs choix de conception garantissent la fiabilité de ces indicateurs :
+\begin{itemize}
+\item l'historique commence en 2015, car partir de 2022, année exceptionnelle, aurait surestimé la baisse ($-67$\,\%  en partant de 2022 au lieu de $-61$\,\% en partant de 2015) et masqué les hausses de 2017 et 2022 ;
+\item les moyennes longues sont calculées à partir de moyennes journalières, car les données temps réel des derniers mois comptent une mesure toutes les 15 minutes, contre 30 pour l'historique : chaque jour garde ainsi le même poids ;
+\item un fichier téléchargé ne remplace l'ancien que s'il est complet, un site trop lent déclenche jusqu'à trois nouvelles tentatives, et les doublons entre données validées et temps réel sont supprimés au profit des données validées ;
+\item aucune valeur n'est écrite en dur : le meilleur et le moins bon pays, comme les chiffres et les phrases affichés par l'application, sont recalculés à partir des données, et une année nouvellement publiée apparaît automatiquement ;
+\item le gestionnaire \cod{uv} fixe la version exacte de chaque bibliothèque, si bien que l'application s'installe à l'identique sur chaque poste et dans Docker.
+\end{itemize}
+
+% =====================================================================
+\section{Déploiement, exploitation et qualité}
+
+Une fois la chaîne construite, il fallait qu'elle fonctionne sans intervention. Une tâche \cod{cron} l'exécute chaque jour à 11 h, et chaque exécution est tracée dans un journal, ce qui permet de détecter immédiatement un incident.
+
+Pour que l'application fonctionne sur n'importe quel poste, elle est livrée dans un conteneur Docker. L'image contient Python, les bibliothèques et le code ; au démarrage, le conteneur actualise les données puis lance l'application. Une seule commande, \cod{bash bin/lancer.sh}, vérifie que Docker est disponible puis démarre l'ensemble, accessible à l'adresse \cod{http://localhost:8501}. Le fichier \cod{docker-compose.yml} décrit ce lancement : la commande \cod{docker compose up -{}-build} fonctionne à l'identique sous Windows, macOS et Linux, et un fichier \cod{.gitattributes} garantit que les scripts bash ne sont pas altérés sous Windows. Ce déploiement a été validé à partir d'une copie vierge du dépôt GitHub.
+
+L'application est pour l'instant diffusée en version bêta, avec un accès restreint. Un mot de passe, communiqué sur demande par l'équipe, protège l'entrée ; il est stocké dans un fichier local (\cod{.streamlit/secrets.toml}) exclu du dépôt Git, afin de ne jamais être publié.
+
+La qualité des résultats a également été contrôlée. Les huit indicateurs ont été recalculés par une seconde méthode indépendante, avec des résultats identiques, et le code comme chaque variable sont documentés (README, dictionnaire des variables, document de conception).
+
+Enfin, le travail en équipe s'est organisé selon le GitFlow : une branche par fonctionnalité, une revue par l'autre membre avant chaque intégration dans la branche de développement, et une branche principale réservée à la version livrée.
+
+% =====================================================================
+\section{Limites et perspectives}
+
+La solution comporte néanmoins trois limites, que nous avons choisi d'assumer et de signaler. La première tient à la mesure du \co{} : RTE mesure les émissions directes des centrales françaises (17 g/kWh en 2025), Ember l'ensemble du cycle de vie et tous les gaz à effet de serre (41 g pour la France). Chaque page utilise donc une seule source, et l'application rappelle que les deux ne sont pas comparables. La deuxième concerne l'Europe : la comparaison entre pays reste annuelle, sans détail par mois ou par heure, et une année n'est disponible que plusieurs mois après sa clôture. La troisième est la dépendance aux fournisseurs : un changement de format chez RTE ou Ember interromprait la chaîne, mais le journal le signale et les dernières données valides sont conservées.
+
+Pour aller plus loin, nous envisageons la création de comptes personnels, qui remplacera le mot de passe commun de la version bêta, le choix libre de la période d'analyse, le calcul de l'empreinte à partir de sa propre consommation, et des alertes sur les meilleurs créneaux des prochains jours à partir des prévisions de RTE.
+
+\end{document}
