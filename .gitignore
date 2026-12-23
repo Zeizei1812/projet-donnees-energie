@@ -8,8 +8,6 @@ __pycache__/
 .venv/
 .ipynb_checkpoints/
 
-# Mot de passe de l'application (à ne jamais publier)
-.streamlit/secrets.toml
 
 # Système / éditeurs
 .DS_Store
