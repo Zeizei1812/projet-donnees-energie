@@ -7,9 +7,13 @@ forme de gros fichiers difficiles à lire. Il faut du temps et des connaissances
 techniques pour répondre à une question simple, comme « notre électricité émet-elle
 moins de CO₂ qu'avant ? ».
 
-Notre application répond à cette question : **l'électricité française est-elle de plus en
-plus propre, à quels moments l'est-elle le plus, et comment se situe-t-elle face aux
-autres pays ?**
+Notre application répond à cette question : **comment aider particuliers et entreprises à
+comprendre et à réduire l'empreinte carbone de leur consommation d'électricité, à partir de
+données publiques fiables, mises à jour chaque jour et lisibles sans compétence technique ?**
+
+Pour les entreprises, c'est un enjeu business : la directive CSRD et le bilan carbone les
+obligent à déclarer les émissions liées à l'électricité qu'elles achètent, et elles peuvent les
+réduire en décalant leurs usages flexibles ou en choisissant où implanter leurs activités.
 
 ## Persona
 
@@ -19,13 +23,19 @@ autres pays ?**
 - **Ses difficultés** : elle ne programme pas et manque de temps pour traiter des fichiers.
 - **Son besoin** : des graphiques clairs, à jour, qu'elle peut filtrer elle-même.
 
+**Léa, 24 ans, étudiante.**
+
+- **Son objectif** : polluer moins sans changer son confort, par exemple en lançant ses machines au bon moment.
+- **Ses difficultés** : elle entend parler d'énergie dans l'actualité, mais n'a jamais regardé les données.
+- **Son besoin** : des réponses simples et visuelles, utiles au quotidien.
+
 ## Pitch
 
-- **POUR** les responsables développement durable
-- **QUI VEULENT** comprendre l'électricité française et ses émissions de CO₂
-- **NOTRE PRODUIT** Radar électrique (nom provisoire)
-- **EST UN** tableau de bord interactif
-- **QUI** transforme chaque jour les données publiques en graphiques faciles à lire.
+- **POUR** les entreprises et les particuliers
+- **QUI VEULENT** comprendre et réduire l'empreinte carbone de leur électricité
+- **NOTRE PRODUIT** Watt propre
+- **EST UNE** application web interactive
+- **QUI** transforme chaque jour les données publiques en graphiques et en conseils faciles à lire.
 
 ## User stories
 
@@ -35,12 +45,18 @@ autres pays ?**
 | 2 | suivre le taux de CO₂ depuis 2015 | savoir si la situation s'améliore | Indispensable |
 | 3 | voir la production par source d'énergie | comprendre d'où vient l'électricité | Indispensable |
 | 4 | connaître les heures, les jours et les mois les plus propres | conseiller quand consommer | Indispensable |
-| 5 | choisir une période | étudier une saison ou un événement précis | Indispensable |
+| 5 | choisir une période | étudier une saison ou un événement précis | Évolution prévue |
 | 6 | comparer la France à d'autres pays | situer ses résultats et les expliquer | Indispensable |
 | 7 | avoir des données mises à jour chaque jour | ne pas présenter des chiffres dépassés | Indispensable |
-| 8 | me connecter avec un mot de passe | réserver l'accès aux personnes autorisées | Bonus |
+| 8 | me connecter avec un mot de passe | réserver l'accès aux personnes autorisées | Bonus (réalisé) |
 
-La première version utilisable (MVP) regroupe les user stories indispensables.
+| N° | En tant que Léa, je souhaite… | Afin de… | Priorité |
+|---|---|---|---|
+| 9 | savoir si l'électricité d'aujourd'hui est propre | comprendre ma consommation | Indispensable |
+| 10 | connaître le meilleur moment pour lancer mes machines | polluer moins sans effort | Indispensable |
+
+La première version utilisable (MVP) regroupe les user stories indispensables. Le choix libre
+de la période (n° 5) n'a pas été réalisé : il fait partie des évolutions prévues.
 
 ## Contenu de l'application
 
@@ -49,27 +65,34 @@ fichier par statistique dans `data/stats/`. L'application les lit et les affiche
 
 Sous chaque graphique, une note de lecture explique en une phrase comment le lire.
 
-### Page 1 : la France en détail
+### Page 1 : Pour vous
 
-Période : de 2015 à aujourd'hui. L'utilisateur choisit la période pour les
-statistiques 2, 3 et 5, et l'année pour la statistique 4.
+Données RTE. L'utilisateur choisit entre les jours de semaine et le week-end.
 
 | N° | Statistique | Graphique | Fichier utilisé |
 |---|---|---|---|
-| 1 | Consommation, part du renouvelable et taux de CO₂ du dernier jour complet | 3 grands chiffres | `1_france_chiffres_cles.csv` |
-| 2 | Évolution du taux de CO₂ | Courbe animée | `2_france_evolution_co2.csv` ou `5_france_co2_par_mois.csv` |
-| 3 | Production par source | Aires empilées | `3_france_production_par_source.csv` |
-| 4 | Taux de CO₂ selon l'heure et le jour de la semaine | Heatmap | `4_france_co2_par_heure_et_jour.csv` |
+| 1 | Taux de CO₂, part du renouvelable et consommation du dernier jour complet | Grand chiffre et verdict (« plutôt propre »…) | `1_france_chiffres_cles.csv` |
+| 4 | Taux de CO₂ heure par heure, en semaine ou le week-end | Barres, meilleure et pire heure signalées | `4_france_co2_par_heure_et_jour.csv` |
+| 4 et 5 | Trois réflexes : meilleur moment de la semaine, soirée à éviter, mois le plus propre | Texte calculé à partir des données | `4_…` et `5_france_co2_par_mois.csv` |
+
+### Page 2 : La France
+
+Données RTE, de 2015 à aujourd'hui.
+
+| N° | Statistique | Graphique | Fichier utilisé |
+|---|---|---|---|
+| 2 | Évolution du taux de CO₂, par année et jour par jour | Barres par année, courbe journalière avec moyenne sur 30 jours | `5_france_co2_par_mois.csv` et `2_france_evolution_co2.csv` |
+| 3 | Production par source | Barres empilées par année (en %) | `3_france_production_par_source.csv` |
 | 5 | Taux de CO₂ selon le mois et l'année | Heatmap | `5_france_co2_par_mois.csv` |
 
-### Page 2 : la France face aux autres pays
+### Page 3 : Le monde
 
-Période : de 2015 à la dernière année complète. L'utilisateur choisit l'année, et les
-pays pour la statistique 6.
+Données Ember, de 2015 à la dernière année complète. L'utilisateur choisit l'année, le
+pays détaillé sur la carte et les pays comparés pour la statistique 6.
 
 | N° | Statistique | Graphique | Fichier utilisé |
 |---|---|---|---|
-| 6 | Classement de 7 pays et moyenne de l'Union européenne | Barres horizontales | `6_pays_classement.csv` |
+| 6 | Carte de l'Europe, classement des pays et moyenne de l'Union européenne | Carte et barres horizontales | `6_pays_classement.csv` |
 | 7 | Évolution du taux de CO₂ : France, meilleur et moins bon pays de l'Union européenne, moyenne de l'Union | 4 courbes | `7_pays_evolution_co2.csv` |
 | 8 | Sources de production de ces 3 pays | 3 barres empilées | `8_pays_sources.csv` |
 
@@ -85,7 +108,8 @@ l'Italie, l'Allemagne et la Pologne.
   valeur. Les nouvelles années s'ajoutent ainsi toutes seules.
 - **Les moyennes par mois ou par année** partent des moyennes par jour, pour que chaque
   jour compte autant (voir [donnees.md](donnees.md)).
-- **L'année en cours est incomplète** : l'application doit le préciser.
+- **L'année en cours est incomplète** : les moyennes par année s'arrêtent à la dernière
+  année complète.
 - **Les taux de CO₂ des deux pages ne se comparent pas** entre eux, car ils ne sont pas
   calculés de la même façon. Une note doit le rappeler.
 
@@ -107,8 +131,8 @@ Sources en ligne → data_collector → data/raw → data_processor → data/pro
 | `data_processor` | Nettoyer les données et calculer les moyennes par jour | Fait |
 | `data_statistics` | Calculer les 8 statistiques | Fait |
 | `bin/pipeline.sh` et cron | Lancer ces étapes chaque jour | Fait |
-| `webapp` | Afficher le tableau de bord (Streamlit) | À faire |
-| Docker | Installer et lancer l'application sur une autre machine | À faire |
+| `webapp` | Afficher l'application (Streamlit) | Fait |
+| Docker | Installer et lancer l'application sur une autre machine | Fait |
 
 ## Risques
 
