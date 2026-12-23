@@ -512,7 +512,7 @@ def verifier_mot_de_passe():
         saisi = st.text_input("Mot de passe", type="password", placeholder="••••••••")
         valider = st.form_submit_button("C'est parti", icon=":material/bolt:")
     if valider:
-        if hmac.compare_digest(saisi, str(attendu)):   # comparaison sûre des deux textes
+        if hmac.compare_digest(saisi.encode(), str(attendu).encode()):   # comparaison sûre, accents compris
             st.session_state["connecte"] = True
             st.rerun()
         st.error("Raté ! Ce n'est pas le bon mot de passe.")
