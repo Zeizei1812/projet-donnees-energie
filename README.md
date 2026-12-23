@@ -73,53 +73,32 @@ git clone https://github.com/Zeizei1812/projet-donnees-energie.git
 cd projet-donnees-energie
 ```
  
-**2. Ajouter le mot de passe de la version bêta**
- 
-Pendant la phase bêta, l'accès à l'application est protégé par un mot de passe, **communiqué sur
-demande par l'équipe** (par exemple par e-mail). Pour des raisons de sécurité, il n'est pas
-publié dans ce dépôt : chaque personne autorisée l'enregistre elle-même sur son ordinateur,
-dans un petit fichier `.streamlit/secrets.toml`, avant le premier lancement.
- 
-Remplacer `le-mot-de-passe` par le mot de passe reçu, puis exécuter, depuis le dossier du
-projet :
- 
-Sous macOS et Linux :
- 
-```bash
-echo 'mot_de_passe = "le-mot-de-passe"' > .streamlit/secrets.toml
-```
- 
-Sous Windows (PowerShell) :
- 
-```powershell
-Set-Content .streamlit/secrets.toml 'mot_de_passe = "le-mot-de-passe"'
-```
- 
-Le fichier créé contient une seule ligne, par exemple `mot_de_passe = "le-mot-de-passe"`. Sans
-ce fichier, l'application démarre mais affiche « Mot de passe non configuré ».
- 
-**3. Lancer l'application**
- 
+**2. Lancer l'application**
+
 | Système | Commande |
 |---|---|
 | macOS, Linux | `bash bin/lancer.sh` |
 | Windows (PowerShell) | `docker compose up --build` |
 | Windows (Git Bash) | `bash bin/lancer.sh` |
- 
+
 Le script `lancer.sh` vérifie que Docker est disponible, construit l'image puis démarre le
 conteneur ; `docker compose up --build` fait la même chose sans la vérification. Au démarrage,
 le conteneur télécharge et prépare les données (quelques minutes), puis lance l'application.
 Lorsque le terminal affiche `You can now view your Streamlit app`, ouvrir
-**http://localhost:8501** et saisir le mot de passe.
- 
+**http://localhost:8501**.
+
+**3. Saisir le mot de passe**
+
+Pendant la phase bêta, l'application s'ouvre sur une page de connexion. Le mot de passe est
+**communiqué sur demande par l'équipe** (par exemple par e-mail) : il suffit de le saisir sur
+cette page. Il n'y a rien à configurer.
+
 La première construction de l'image peut prendre plusieurs minutes. Pour arrêter
-l'application : `Ctrl + C`, puis `docker compose down`. Si le mot de passe est modifié,
-relancer avec `docker compose up --build` pour reconstruire l'image.
- 
+l'application : `Ctrl + C`, puis `docker compose down`.
+
 ## 4. Installation sans Docker
  
-**Prérequis :** `bash`, `curl` et [uv](https://docs.astral.sh/uv/). Créer d'abord le fichier
-`.streamlit/secrets.toml` comme indiqué à la section 3.
+**Prérequis :** `bash`, `curl` et [uv](https://docs.astral.sh/uv/).
  
 ```bash
 ./bin/pipeline.sh                    # récupère les données et calcule les indicateurs
@@ -202,9 +181,7 @@ disponible dans [docs/donnees.md](docs/donnees.md).
 │   ├── bin/                   # 3. statistiques      (statistiques.sh)
 │   └── conf/pays.csv          #    pays comparés et noms en français
 ├── webapp/                    # 4. application       (app.py, style.css)
-├── .streamlit/
-│   ├── config.toml            # couleurs de l'application
-│   └── secrets.toml           # mot de passe (à créer, non versionné)
+├── .streamlit/config.toml     # couleurs de l'application
 ├── docs/
 │   ├── rapport.pdf            # rapport de projet
 │   ├── rapport_latex/         # source LaTeX du rapport (rapport.tex, figures.py)
@@ -232,9 +209,9 @@ garantit une installation identique sur chaque poste et dans Docker. **Docker et
 compose** permettent un déploiement reproductible en une commande, sous macOS, Linux et
 Windows.
  
-Enfin, le **mot de passe** de la version bêta est conservé hors du dépôt
-(`.streamlit/secrets.toml`, listé dans `.gitignore`), pour protéger l'accès sans jamais publier
-le secret. La prochaine version remplacera ce mot de passe commun par des comptes personnels.
+Enfin, le **mot de passe** de la version bêta n'apparaît jamais en clair : le code n'en
+contient que l'empreinte (hash SHA-256), à partir de laquelle on ne peut pas le retrouver. La
+prochaine version remplacera ce mot de passe commun par des comptes personnels.
  
 ## 10. Méthode de travail
  
